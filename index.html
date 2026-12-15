@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vijayapura Layout & Plot Explorer — Karnataka Real Estate Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="5" width="26" height="22" rx="4" stroke="currentColor" stroke-width="2" />
+            <path d="M3 14H29M14 5V27" stroke="currentColor" stroke-width="2" />
+            <circle cx="21.5" cy="20.5" r="3" fill="#C86D2D" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Vijayapura Layouts & Plots</div>
+          <div class="brand-subtitle">Karnataka • Verified Layout Copies, 2026 Area Guide &amp; House Previews</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-tab active" data-view="explorer">
+          <span>Layout Explorer</span>
+        </button>
+        <button class="nav-tab" data-view="compare">
+          <span>Compare Locations</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" id="openInquiryBtn">Book Site Visit</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ==================== VIEW 1: LAYOUT EXPLORER ==================== -->
+    <section id="view-explorer" class="view-section active">
+      <!-- Filter & Goal Bar -->
+      <div class="finder-bar">
+        <div class="finder-header">
+          <div>
+            <span class="eyebrow">Vijayapura City • Present Year 2026</span>
+            <h1>Find the Right Plot &amp; Layout Copy in Vijayapura</h1>
+            <p class="muted">
+              Inspect colony layout copies, see why each location matters in 2026, check nearby marts, vegetable markets, hospitals &amp; schools, and preview what your house will look like on any plot.
+            </p>
+          </div>
+          <div class="goal-switcher" role="group" aria-label="Goal filter">
+            <span class="goal-label">Your Goal:</span>
+            <button class="goal-pill active" data-goal="all">All Locations</button>
+            <button class="goal-pill" data-goal="house">Build a House Now</button>
+            <button class="goal-pill" data-goal="investment">Future Investment (2026–30)</button>
+          </div>
+        </div>
+
+        <div class="colony-strip" id="colonyStrip"></div>
+      </div>
+
+      <!-- Main Workspace Grid: Left Layout Copy + Right Plot/Area Inspector -->
+      <div class="explorer-grid">
+        <!-- LEFT COLUMN: Layout Copy Canvas & Nearby Essentials -->
+        <div class="explorer-main">
+          <!-- Selected Colony Overview + 2026 Importance -->
+          <div class="card colony-hero-card" id="colonyHeroCard"></div>
+
+          <!-- Interactive Layout Copy Viewer -->
+          <div class="card layout-copy-card">
+            <div class="card-header">
+              <div>
+                <div class="card-eyebrow">Interactive Layout Copy</div>
+                <h2 id="layoutTitle">Layout Copy</h2>
+                <p class="muted small" id="layoutSubtitle"></p>
+              </div>
+              <div class="layout-controls">
+                <div class="plot-filter-pills" id="plotFilterPills">
+                  <button class="chip active" data-plot-filter="all">All Plots</button>
+                  <button class="chip" data-plot-filter="available">Available</button>
+                  <button class="chip" data-plot-filter="house">House Fit</button>
+                  <button class="chip" data-plot-filter="investment">Investment Fit</button>
+                  <button class="chip" data-plot-filter="corner">Corner</button>
+                </div>
+                <div class="zoom-group">
+                  <button class="icon-btn" id="zoomOutBtn" title="Zoom out">−</button>
+                  <span class="zoom-readout" id="zoomReadout">100%</span>
+                  <button class="icon-btn" id="zoomInBtn" title="Zoom in">+</button>
+                  <button class="btn btn-outline btn-xs" id="printLayoutBtn">Print Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="blueprint-legend">
+              <span class="legend-item"><i class="dot available"></i> Available</span>
+              <span class="legend-item"><i class="dot reserved"></i> Reserved</span>
+              <span class="legend-item"><i class="dot sold"></i> Sold / Built</span>
+              <span class="legend-item"><i class="dot selected"></i> Selected Plot</span>
+              <span class="legend-hint">Click any plot on the layout copy to preview your future house, area rating &amp; colony residents.</span>
+            </div>
+
+            <div class="blueprint-viewport" id="blueprintViewport">
+              <div class="blueprint-stage" id="blueprintStage"></div>
+            </div>
+          </div>
+
+          <!-- 2026 Importance + Nearby Shops, Markets, Hospitals, Emergency & Schools -->
+          <div class="card essentials-card" id="essentialsCard"></div>
+        </div>
+
+        <!-- RIGHT COLUMN: Selected Plot Inspector (House Example, Area Rating, Colony People) -->
+        <aside class="explorer-sidebar" id="plotInspector"></aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: COMPARE LOCATIONS ==================== -->
+    <section id="view-compare" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Side-by-Side Decision Matrix</span>
+            <h2>Compare Vijayapura Colonies: House Today vs. 2026–2030 Investment</h2>
+            <p class="muted">Evaluate plot prices, 2026 growth catalysts, area ratings, occupancy, and distance to markets, hospitals, and schools.</p>
+          </div>
+        </div>
+        <div class="compare-table-wrap" id="compareTableWrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Visit / Layout Copy Request Modal -->
+  <div class="modal-backdrop" id="inquiryModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="inquiryModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Vijayapura Local Team</span>
+          <h3 id="inquiryModalTitle">Book Site Visit or Request Official Layout Copy</h3>
+        </div>
+        <button class="icon-btn" id="closeInquiryModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="inquiryForm" class="studio-form">
+        <div class="form-field">
+          <label for="inqContext">Selected Colony &amp; Plot</label>
+          <input id="inqContext" type="text" readonly />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="inqName">Your Name *</label>
+            <input id="inqName" type="text" required placeholder="Full name" />
+          </div>
+          <div class="form-field">
+            <label for="inqPhone">Phone / WhatsApp *</label>
+            <input id="inqPhone" type="tel" required placeholder="+91 98..." />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="inqIntent">Purpose</label>
+          <select id="inqIntent">
+            <option value="Build House Now">Build a House Now</option>
+            <option value="Future Investment (2026–30)">Future Investment</option>
+            <option value="Need Official VUDA Layout Copy PDF">Need Official Layout Copy</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="inqMessage">Questions or Preferred Visit Day</label>
+          <textarea id="inqMessage" rows="2" placeholder="e.g., Would like to visit this Sunday morning with family"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send Request</button>
+          <button type="button" class="btn btn-outline" id="cancelInquiryBtn">Cancel</button>
+        </div>
+        <div class="status-msg" id="inquiryStatusMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Admin Portal — Vijayapura Layouts & Plots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="5" width="26" height="22" rx="4" stroke="currentColor" stroke-width="2" />
+            <path d="M3 14H29M14 5V27" stroke="currentColor" stroke-width="2" />
+            <circle cx="21.5" cy="20.5" r="3" fill="#C86D2D" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Vijayapura Layouts — Owner Admin</div>
+          <div class="brand-subtitle">Manage Layout Copies, Plot Pins &amp; Customer Site-Visit Leads</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions" style="display:flex; gap:0.55rem; align-items:center;">
+        <span class="tag tag-custom" id="adminLayoutCountBadge">0 Custom Layouts</span>
+        <span class="tag tag-house" id="adminLeadCountBadge">0 Customer Leads</span>
+        <a href="/" class="btn btn-outline btn-sm" style="text-decoration:none;">View Public Site →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="studio-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Business Owner Tool</span>
+            <h1>Upload Layout Copy &amp; Tag Plots</h1>
+            <p class="muted small" style="margin-top:0.25rem;">
+              Upload an official layout copy scan or blueprint from your Vijayapura business, enter 2026 importance and nearby essentials, then click on the image to pin plots. Anything published here appears live on the customer site.
+            </p>
+          </div>
+        </div>
+
+        <form id="customLayoutForm" class="studio-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cName">Layout / Colony Name *</label>
+              <input id="cName" type="text" required placeholder="e.g., Basaveshwar Nagar Extension Phase 2" />
+            </div>
+            <div class="form-field">
+              <label for="cLocality">Specific Location in Vijayapura *</label>
+              <input id="cLocality" type="text" required placeholder="e.g., Athani Road / Ring Road Touch" />
+            </div>
+          </div>
+
+          <div class="form-row three">
+            <div class="form-field">
+              <label for="cPrice">Rate per sq ft (₹) *</label>
+              <input id="cPrice" type="number" required min="200" value="1650" />
+            </div>
+            <div class="form-field">
+              <label for="cBestFor">Best Suited For *</label>
+              <select id="cBestFor">
+                <option value="house">Build a House Now</option>
+                <option value="investment">Future Investment (2026–30)</option>
+                <option value="both" selected>Both House &amp; Investment</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="cApproval">Approval / Khata</label>
+              <input id="cApproval" type="text" value="VUDA Approved • NA" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="cImportance">2026 Present-Year Importance *</label>
+            <textarea id="cImportance" rows="2" required placeholder="Why is this location important in 2026? (e.g., near Ring Road flyover, upcoming schools, airport access)"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cNearbyMarts">Nearby Marts &amp; Vegetable Market / Village</label>
+              <input id="cNearbyMarts" type="text" placeholder="e.g., More Mart (500m), Toravi Sabzi Market (1.2km)" />
+            </div>
+            <div class="form-field">
+              <label for="cNearbyHealthSchools">Nearby Hospital, Emergency &amp; Schools</label>
+              <input id="cNearbyHealthSchools" type="text" placeholder="e.g., BLDE Hospital (3km), DPS School (1.8km)" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cResidents">What Kind of People Live in This Colony</label>
+              <input id="cResidents" type="text" placeholder="e.g., Govt officers, doctors, young families (65% occupied)" />
+            </div>
+            <div class="form-field">
+              <label for="cRating">Area Rating (1.0 – 5.0)</label>
+              <input id="cRating" type="number" step="0.1" min="1" max="5" value="4.5" />
+            </div>
+          </div>
+
+          <div class="upload-box">
+            <label for="cImageFile" class="upload-label">
+              <strong>Upload Layout Copy Image (PNG / JPG / WEBP) *</strong>
+              <span class="muted small">Upload your official layout copy scan. Then click anywhere on the preview below to pin plots.</span>
+            </label>
+            <input id="cImageFile" type="file" accept="image/png,image/jpeg,image/webp" />
+          </div>
+
+          <div class="pin-editor-section" id="pinEditorSection" hidden>
+            <div class="pin-editor-toolbar">
+              <div>
+                <strong>Click on your layout copy image to place interactive plots</strong>
+                <span class="muted small" id="pinCountLabel">0 plots pinned</span>
+              </div>
+              <div class="pin-quick-inputs">
+                <input id="pinPlotDims" type="text" value="30 × 40 ft" placeholder="Dims (30×40 ft)" />
+                <input id="pinPlotSqft" type="number" value="1200" placeholder="Sq ft" />
+                <select id="pinPlotFacing">
+                  <option value="East">East Facing</option>
+                  <option value="North">North Facing</option>
+                  <option value="North-East Corner">NE Corner</option>
+                  <option value="West">West Facing</option>
+                  <option value="South">South Facing</option>
+                </select>
+                <select id="pinPlotStyle">
+                  <option value="duplex">Duplex House</option>
+                  <option value="villa">Courtyard Villa</option>
+                  <option value="compact">2BHK Home</option>
+                  <option value="mixed">Corner Shop+Home</option>
+                </select>
+              </div>
+            </div>
+            <div class="pin-canvas-wrap" id="pinCanvasWrap">
+              <img id="pinPreviewImg" alt="Uploaded layout copy preview" />
+              <div id="pinMarkersLayer"></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Publish Layout Copy to Public Site</button>
+            <button type="button" class="btn btn-outline" id="resetStudioBtn">Clear Form</button>
+          </div>
+          <div class="status-msg" id="studioStatusMsg"></div>
+        </form>
+      </div>
+
+      <div class="studio-side">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Published Custom Layouts</span>
+              <h3>Uploaded Layout Copies</h3>
+            </div>
+          </div>
+          <div id="customLayoutsList" class="saved-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Customer Leads</span>
+              <h3>Site Visit &amp; Layout Requests</h3>
+            </div>
+          </div>
+          <div id="inquiriesList" class="saved-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
